@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import './App.css';
 import { useAppDispatch, useAppSelector } from './store/hooks';
-import { startGame, addCommand, loadGame, acceptQuest, setPlayerPosition, collectItemAt, buyItem, movePlayer } from './store/gameSlice';
+import { startGame, addCommand, loadGame, acceptQuest, setPlayerPosition, collectItemAt, buyItem, movePlayer, takeAllItems } from './store/gameSlice';
 import { parseCommand } from './engine/commandParser';
 import { EquipmentModal } from './components/EquipmentModal';
 import { RoomCanvas } from './components/RoomCanvas';
@@ -266,6 +266,9 @@ function App() {
           </button>
           <button onClick={() => handleQuickCommand('inventory')} className="quick-action-btn" title="Inventory">
             🎒
+          </button>
+          <button onClick={() => dispatch(takeAllItems())} className="quick-action-btn" title="Take All Items">
+            📦
           </button>
           {gameState.statPoints > 0 && (
             <>
