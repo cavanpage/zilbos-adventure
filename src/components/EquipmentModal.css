@@ -1,0 +1,340 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.equipment-modal {
+  background-color: #001100;
+  border: 3px solid #00ff00;
+  border-radius: 8px;
+  box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+  max-width: 800px;
+  width: 90%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  color: #00ff00;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 2px solid #00ff00;
+  background-color: #002200;
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: #00ffff;
+  text-shadow: 0 0 10px #00ff00;
+  font-size: 1.5rem;
+}
+
+.close-button {
+  background: none;
+  border: 2px solid #00ff00;
+  color: #00ff00;
+  font-size: 2rem;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  line-height: 1;
+  padding: 0;
+}
+
+.close-button:hover {
+  background-color: #00ff00;
+  color: #000000;
+  box-shadow: 0 0 15px #00ff00;
+}
+
+.equipment-content {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.equipment-slots {
+  flex: 1;
+}
+
+.equipment-slots h3,
+.inventory-items h3 {
+  color: #00ffff;
+  margin-top: 0;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #00ff00;
+  padding-bottom: 8px;
+}
+
+.equipment-slot {
+  margin-bottom: 12px;
+  padding: 10px;
+  background-color: #002200;
+  border: 2px solid #00ff00;
+  border-radius: 4px;
+}
+
+.slot-label {
+  font-size: 0.85rem;
+  color: #00ffff;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.slot-content {
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-slot {
+  color: #00ff00;
+  opacity: 0.5;
+  font-style: italic;
+  font-size: 0.9rem;
+  border: 2px dashed #00ff00;
+  border-radius: 4px;
+  padding: 10px;
+  width: 100%;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.equipment-slot:hover .empty-slot {
+  opacity: 0.8;
+  background-color: rgba(0, 255, 0, 0.1);
+}
+
+.equipped-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 8px;
+  background-color: #003300;
+  border: 2px solid #00ff00;
+  border-radius: 4px;
+}
+
+.equipped-item span {
+  font-size: 0.9rem;
+}
+
+.unequip-button {
+  background-color: #220000;
+  color: #ff6666;
+  border: 2px solid #ff0000;
+  padding: 4px 8px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-radius: 3px;
+}
+
+.unequip-button:hover {
+  background-color: #ff0000;
+  color: #ffffff;
+  box-shadow: 0 0 10px #ff0000;
+}
+
+.inventory-items {
+  flex: 1;
+}
+
+.draggable-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.no-items {
+  color: #00ff00;
+  opacity: 0.6;
+  font-style: italic;
+  text-align: center;
+  padding: 20px;
+}
+
+.draggable-item {
+  padding: 12px;
+  background-color: #003300;
+  border: 2px solid #00ff00;
+  border-radius: 4px;
+  cursor: grab;
+  transition: all 0.3s;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.draggable-item:hover {
+  background-color: #004400;
+  box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+  transform: translateX(5px);
+}
+
+.draggable-item:active {
+  cursor: grabbing;
+  opacity: 0.6;
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.item-name {
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.item-type {
+  font-size: 0.75rem;
+  color: #00ffff;
+  font-style: italic;
+}
+
+.quick-equip-button {
+  background-color: #004400;
+  color: #00ff00;
+  border: 2px solid #00ff00;
+  padding: 6px 12px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-radius: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.quick-equip-button:hover {
+  background-color: #00ff00;
+  color: #000000;
+  box-shadow: 0 0 10px #00ff00;
+}
+
+.quick-equip-button:active {
+  transform: scale(0.95);
+}
+
+.modal-footer {
+  padding: 12px 20px;
+  border-top: 2px solid #00ff00;
+  background-color: #002200;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #ffaa00;
+  text-align: center;
+}
+
+/* Tooltip Styles */
+.item-with-tooltip {
+  position: relative;
+}
+
+.item-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(5px);
+  background-color: #001a00;
+  border: 2px solid #00ff00;
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease-out, visibility 0.15s ease-out, transform 0.15s ease-out;
+  transition-delay: 0.1s;
+  pointer-events: none;
+  z-index: 1000;
+  white-space: nowrap;
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+}
+
+.item-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #00ff00;
+}
+
+.item-with-tooltip:hover .item-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.tooltip-name {
+  font-weight: bold;
+  color: #00ffff;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #00ff00;
+  padding-bottom: 4px;
+}
+
+.tooltip-stat {
+  font-size: 0.75rem;
+  color: #00ff00;
+  margin: 2px 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .equipment-content {
+    flex-direction: column;
+  }
+
+  .equipment-modal {
+    width: 95%;
+    max-height: 95vh;
+  }
+}
+
+@media (max-height: 700px) {
+  .equipment-modal {
+    max-height: 95vh;
+  }
+
+  .equipment-slot {
+    margin-bottom: 8px;
+    padding: 8px;
+  }
+
+  .slot-content {
+    min-height: 40px;
+  }
+}

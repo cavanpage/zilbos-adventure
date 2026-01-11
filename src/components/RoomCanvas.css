@@ -1,0 +1,30 @@
+.room-canvas-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: #000000;
+  border: 3px solid #00ff00;
+  border-radius: 8px;
+  box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+  margin-bottom: 20px;
+}
+
+.room-canvas {
+  cursor: pointer;
+  border: 2px solid #00ff00;
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.room-canvas:hover {
+  box-shadow: 0 0 25px rgba(0, 255, 0, 0.5);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .room-canvas-container {
+    padding: 10px;
+  }
+}
